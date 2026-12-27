@@ -12,8 +12,11 @@
     input, select, textarea, button { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; border-radius: 6px; border: 1px solid #ccc; }
     button { background: #25D366; color: white; border: none; font-weight: bold; cursor: pointer; margin-top: 16px; }
     button:hover { background: #1ebe5d; }
+    .copy-btn { background: #075E54; margin-top: 10px; }
+    .copy-btn:hover { background: #054a42; }
     #output { margin-top: 16px; padding: 12px; background: #eef9f2; border-radius: 6px; display: none; word-break: break-all; }
     a { color: #075E54; font-weight: bold; }
+    .hint { font-size: 12px; color: #666; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -21,13 +24,16 @@
     <h2>WhatsApp Lead Link Generator</h2>
     <p>Jana pautan <strong>wa.me</strong> pantas untuk iklan & follow-up ejen CUCKOO.</p>
 
-    <label for="phone">Nombor WhatsApp (cth: 60123456789)</label>
-    <input type="text" id="phone" placeholder="60123456789">
+    <label for="phone">Nombor WhatsApp</label>
+    <input type="text" id="phone" placeholder="0123456789 atau 60123456789">
+    <div class="hint">Boleh taip 01... — sistem akan automatik tukar ke format 601...</div>
 
     <label for="template">Pilih Skrip Recruitment</label>
     <select id="template" onchange="updateScript()">
       <option value="suri_rumah">Suri Rumah (Pendapatan Sampingan Tanpa Modal)</option>
       <option value="pekerja_swasta">Pekerja Swasta (Part-Time Fleksibel)</option>
+      <option value="tiada_pengalaman">Atasi Bantahan: Tiada Pengalaman Jualan</option>
+      <option value="tiada_masa">Atasi Bantahan: Sibuk / Tiada Masa</option>
       <option value="followup">Follow-Up Prospek Baru</option>
     </select>
 
@@ -39,6 +45,8 @@
     <div id="output">
       <p><strong>Pautan anda:</strong></p>
       <a id="waLink" href="#" target="_blank"></a>
+      <button type="button" class="copy-btn" onclick="copyLink()">Salin Pautan (Copy Link)</button>
+      <p id="copyStatus" class="hint" style="color: #075E54; font-weight: bold;"></p>
     </div>
   </div>
 
@@ -46,6 +54,8 @@
     const scripts = {
       suri_rumah: "Hai! Saya berminat nak tahu pasal peluang jadi Ejen Usahawan CUCKOO tanpa modal untuk suri rumah. Boleh kongsikan info lanjut?",
       pekerja_swasta: "Hai Brother Joe, saya berminat nak jana pendapatan sampingan sebagai ejen CUCKOO secara part-time. Boleh terangkan cara daftar?",
+      tiada_pengalaman: "Hai! Saya berminat jadi ejen CUCKOO tapi tak ada pengalaman menjual langsung. Betul ke ada bimbingan dan latihan percuma?",
+      tiada_masa: "Hai Brother Joe, saya bekerja penuh masa dan takut tak sempat. Macam mana ejen part-time CUCKOO uruskan masa secara online?",
       followup: "Hai! Saya nak follow-up tentang pendaftaran ejen CUCKOO. Masih berminat untuk terima link pendaftaran percuma?"
     };
 
@@ -55,7 +65,10 @@
     }
 
     function generateLink() {
-      const phone = document.getElementById("phone").value.replace(/\D/g, "");
+      let phone = document.getElementById("phone").value.replace(/\D/g, "");
+      if (phone.startsWith("0")) {
+        phone = "6" + phone;
+      }
       const message = encodeURIComponent(document.getElementById("message").value);
       if (!phone) {
         alert("Sila masukkan nombor WhatsApp dahulu.");
@@ -66,6 +79,14 @@
       linkEl.href = url;
       linkEl.textContent = url;
       document.getElementById("output").style.display = "block";
+      document.getElementById("copyStatus").textContent = "";
+    }
+
+    function copyLink() {
+      const url = document.getElementById("waLink").textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        document.getElementById("copyStatus").textContent = "Pautan berjaya disalin!";
+      });
     }
 
     updateScript();
