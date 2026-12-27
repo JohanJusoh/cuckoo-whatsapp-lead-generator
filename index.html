@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Pautan WhatsApp - Recruitment CUCKOO</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; padding: 20px; background: #f5f5f5; }
+    .card { background: white; padding: 24px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; color: #d32f2f; }
+    label { display: block; margin-top: 14px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; border-radius: 6px; border: 1px solid #ccc; }
+    button { background: #25D366; color: white; border: none; font-weight: bold; cursor: pointer; margin-top: 16px; }
+    button:hover { background: #1ebe5d; }
+    #output { margin-top: 16px; padding: 12px; background: #eef9f2; border-radius: 6px; display: none; word-break: break-all; }
+    a { color: #075E54; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>WhatsApp Lead Link Generator</h2>
+    <p>Jana pautan <strong>wa.me</strong> pantas untuk iklan & follow-up ejen CUCKOO.</p>
+
+    <label for="phone">Nombor WhatsApp (cth: 60123456789)</label>
+    <input type="text" id="phone" placeholder="60123456789">
+
+    <label for="template">Pilih Skrip Recruitment</label>
+    <select id="template" onchange="updateScript()">
+      <option value="suri_rumah">Suri Rumah (Pendapatan Sampingan Tanpa Modal)</option>
+      <option value="pekerja_swasta">Pekerja Swasta (Part-Time Fleksibel)</option>
+      <option value="followup">Follow-Up Prospek Baru</option>
+    </select>
+
+    <label for="message">Mesej (boleh ubah jika perlu)</label>
+    <textarea id="message" rows="4"></textarea>
+
+    <button onclick="generateLink()">Jana Pautan WhatsApp</button>
+
+    <div id="output">
+      <p><strong>Pautan anda:</strong></p>
+      <a id="waLink" href="#" target="_blank"></a>
+    </div>
+  </div>
+
+  <script>
+    const scripts = {
+      suri_rumah: "Hai! Saya berminat nak tahu pasal peluang jadi Ejen Usahawan CUCKOO tanpa modal untuk suri rumah. Boleh kongsikan info lanjut?",
+      pekerja_swasta: "Hai Brother Joe, saya berminat nak jana pendapatan sampingan sebagai ejen CUCKOO secara part-time. Boleh terangkan cara daftar?",
+      followup: "Hai! Saya nak follow-up tentang pendaftaran ejen CUCKOO. Masih berminat untuk terima link pendaftaran percuma?"
+    };
+
+    function updateScript() {
+      const selected = document.getElementById("template").value;
+      document.getElementById("message").value = scripts[selected];
+    }
+
+    function generateLink() {
+      const phone = document.getElementById("phone").value.replace(/\D/g, "");
+      const message = encodeURIComponent(document.getElementById("message").value);
+      if (!phone) {
+        alert("Sila masukkan nombor WhatsApp dahulu.");
+        return;
+      }
+      const url = `https://wa.me/${phone}?text=${message}`;
+      const linkEl = document.getElementById("waLink");
+      linkEl.href = url;
+      linkEl.textContent = url;
+      document.getElementById("output").style.display = "block";
+    }
+
+    updateScript();
+  </script>
+</body>
+</html>
